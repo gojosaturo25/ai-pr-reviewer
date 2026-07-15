@@ -1,0 +1,33 @@
+{
+  "action": "opened",
+  "number": 42,
+  "pull_request": {
+    "number": 42,
+    "title": "Add calculator utility and user deletion",
+    "body": "This PR adds a calculator utility module and a new deleteUser method to the UserService.",
+    "user": {
+      "login": "testuser"
+    },
+    "head": {
+      "sha": "abc123def456",
+      "ref": "feature/calculator"
+    },
+    "base": {
+      "sha": "789ghi012jkl",
+      "ref": "main"
+    },
+    "additions": 40,
+    "deletions": 2,
+    "changed_files": 2
+  },
+  "repository": {
+    "name": "test-repo",
+    "owner": {
+      "login": "testowner"
+    },
+    "full_name": "testowner/test-repo"
+  },
+  "installation": {
+    "id": 12345678
+  }
+}

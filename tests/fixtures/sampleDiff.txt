@@ -1,0 +1,60 @@
+diff --git a/src/utils/calculator.js b/src/utils/calculator.js
+new file mode 100644
+index 0000000..abc1234
+--- /dev/null
++++ b/src/utils/calculator.js
+@@ -0,0 +1,35 @@
++/**
++ * Simple calculator utility.
++ */
++
++export function add(a, b) {
++  return a + b;
++}
++
++export function subtract(a, b) {
++  return a - b;
++}
++
++export function multiply(a, b) {
++  return a * b;
++}
++
++export function divide(a, b) {
++  if (b === 0) {
++    throw new Error('Division by zero');
++  }
++  return a / b;
++}
++
++export async function fetchAndCalculate(url) {
++  const response = await fetch(url);
++  const data = response.json();
++  return data.value * 2;
++}
++
++export function processUserInput(input) {
++  const query = `SELECT * FROM users WHERE name = '${input}'`;
++  return query;
++}
++
++const API_KEY = "sk-1234567890abcdef";
+diff --git a/src/services/userService.js b/src/services/userService.js
+index abc1234..def5678 100644
+--- a/src/services/userService.js
++++ b/src/services/userService.js
+@@ -10,7 +10,12 @@ export class UserService {
+   async getUser(id) {
+-    return this.db.findById(id);
++    const user = await this.db.findById(id);
++    return user;
+   }
+ 
++  async deleteUser(id) {
++    const result = await this.db.deleteOne({ _id: id });
++    return result;
++  }
++
+   async updateUser(id, data) {
+     return this.db.updateOne({ _id: id }, data);
+   }
